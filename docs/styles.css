@@ -435,7 +435,7 @@ tbody tr:first-child td { padding-top: 18px; }
 .confidence-tba { color: var(--muted); }
 .timeline-bars {
   display: grid;
-  grid-template-columns: repeat(6, minmax(60px, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: end;
   gap: 14px;
   min-height: 220px;
@@ -765,4 +765,56 @@ tbody tr:first-child td { padding-top: 18px; }
   td[data-label="Status"]::before {
     margin-bottom: 2px;
   }
+}
+
+/* Keep the search form usable even when the navigation needs another row. */
+.topbar {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "brand search theme" "nav nav nav";
+  padding: .8rem max(1rem, calc((100% - 1192px) / 2));
+  gap: .65rem 1rem; box-shadow: 0 5px 20px #0c23380c;
+}
+.topbar .topbar-search {
+  width: min(100%, 490px); display: grid; grid-template-columns: auto 1fr auto;
+  align-items: center; gap: .25rem;
+}
+.topbar .topbar-search :is(input, select, button) {
+  width: 100%; min-width: 0; padding: .6rem .7rem; border-radius: .7rem; min-height: 42px;
+}
+.topbar .topbar-search button { background: var(--text); color: var(--panel-solid); width: 44px; font-size: 1.1rem; }
+.topbar-nav a, .theme-button { border-radius: .65rem; min-height: 36px; }
+.topbar-nav a:hover, .hero-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero:has(.hero-art[src$="atlas.webp"]) { min-height: auto; padding-block: clamp(2rem, 5vw, 4.5rem); gap: 4%; grid-template-columns: 1.1fr 1fr; }
+.hero:has(.hero-art[src$="atlas.webp"]) h1 { font: 500 clamp(2.75rem, 5.8vw, 5.3rem)/.99 Georgia, serif; letter-spacing: -.052em; text-wrap: balance; }
+.hero-art[src$="atlas.webp"] { aspect-ratio: 1.65; height: auto; object-fit: cover; border-radius: 1.5rem; box-shadow: 0 20px 45px #10294026; }
+.hero-nav a { border-radius: .7rem; padding: .75rem 1rem; }
+.hero-nav a:first-child { background: var(--text); color: var(--panel-solid); }
+.panel, .hero-copy, .split-grid > *, .card-grid > * { min-width: 0; overflow-wrap: anywhere; }
+html { scroll-padding-top: calc(var(--topbar-offset) + 1rem); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 930px) {
+  .topbar-shell { position: static; }
+  body { padding-top: 0; }
+  html { scroll-padding-top: 1rem; }
+  .topbar { grid-template-areas: "brand theme" "search search" "nav nav"; grid-template-columns: 1fr auto; }
+  .brand-group { justify-content: start; }
+  .theme-toggle { justify-content: end; }
+  .topbar .topbar-search { width: 100%; }
+  .hero:has(.hero-art[src$="atlas.webp"]) { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .hero-art[src$="atlas.webp"] { aspect-ratio: 2.35; }
+}
+@media (max-width: 620px) {
+  .brand-byline { display: none; }
+  .timeline-bars { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .topbar { gap: .55rem .25rem; padding: .7rem; }
+  .topbar .topbar-search select { padding-inline: .4rem; font-size: .8rem; }
+  .topbar-nav { gap: .3rem; }
+  .topbar-nav a { font-size: .78rem; padding: .55rem; }
+  .topbar-nav a::before { display: none; }
+  .topbar .theme-button, .home-link { font-size: .78rem; padding: .4rem; }
+  .brand-group { gap: .2rem; }
+  .hero-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; }
+  .hero-nav a { text-align: center; font-size: .85rem; padding: .65rem .4rem; }
+  .card-grid, .controls, .split-grid, .deadline-grid, .log-grid { grid-template-columns: minmax(0, 1fr); }
+  .controls :is(select, input[type=search]) { width: 100%; min-width: 0; }
 }
