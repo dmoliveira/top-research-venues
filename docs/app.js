@@ -1226,6 +1226,23 @@ function initCfpPage(cfps, conferences, journals, areas) {
   draw();
 }
 
+function initAreaFinder(areas, conferences, journals) {
+  const select = document.getElementById("home-area");
+  if (!select || !areas.length) return;
+  const result = document.getElementById("area-result");
+  for (const area of areas) select.add(new Option(area.name, area.slug));
+  function show() {
+    const related = venue => venue.primary_area_slug === select.value || venue.subarea_slugs?.includes(select.value);
+    const c = conferences.filter(related).length;
+    const j = journals.filter(related).length;
+    result.href = `./areas.html?q=${encodeURIComponent(select.value)}`;
+    result.textContent = `${c} ${c === 1 ? "conference" : "conferences"} · ${j} ${j === 1 ? "journal" : "journals"} →`;
+  }
+  select.onchange = show;
+  show();
+  document.getElementById("area-finder").hidden = false;
+}
+
 function initAreasPage(areas, conferences, journals, cfps) {
   const svg = document.getElementById("area-graph");
   if (!svg) return;
@@ -1238,7 +1255,10 @@ function initAreasPage(areas, conferences, journals, cfps) {
   const journalBody = document.getElementById("area-journal-body");
   const relatedCfps = document.getElementById("area-related-cfps");
   familySelect.innerHTML += [...new Set(areas.map((item) => item.family))].map((value) => `<option value="${value}">${value}</option>`).join("");
-  let selectedArea = areas[0]?.slug || null;
+  const query = new URLSearchParams(location.search).get("q") || "";
+  const initial = areas.find(area => area.slug === query);
+  search.value = query;
+  let selectedArea = initial?.slug || areas[0]?.slug || null;
 
   function filteredAreas() {
     return areas.filter((area) => {
@@ -1250,7 +1270,7 @@ function initAreasPage(areas, conferences, journals, cfps) {
         .flatMap((item) => [item.name, item.short_name]);
       return (!familySelect.value || area.family === familySelect.value)
         && (!search.value || matchText(search.value, [
-          area.name,
+          area.slug, area.name,
           area.description,
           ...(area.keywords || []),
           ...relatedConferenceNames,
@@ -1354,6 +1374,7 @@ async function main() {
   cfps = cfps.map((item) => normalizeCfp(item, venues));
 
   renderMeta(meta);
+  initAreaFinder(areas, conferences, journals);
   renderFeatured(featuredData, conferences, journals);
   renderHomeDeadlines(cfps, venues);
   renderHomeConferencePreview(conferences);

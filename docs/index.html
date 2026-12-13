@@ -50,7 +50,14 @@
           <a href="./areas.html">Explore by area</a>
         </div>
       </div>
-      <img src="./assets/atlas.webp" alt="" width="960" height="480" class="hero-art" />
+      <div class="area-desk">
+        <img src="./assets/atlas.webp" alt="" width="960" height="480" class="hero-art" />
+        <div id="area-finder" hidden>
+          <label for="home-area">Find venues in your field</label>
+          <select id="home-area"></select>
+          <a id="area-result" aria-live="polite"></a>
+        </div>
+      </div>
     </header>
 
     <main>

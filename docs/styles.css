@@ -818,3 +818,11 @@ html { scroll-padding-top: calc(var(--topbar-offset) + 1rem); }
   .card-grid, .controls, .split-grid, .deadline-grid, .log-grid { grid-template-columns: minmax(0, 1fr); }
   .controls :is(select, input[type=search]) { width: 100%; min-width: 0; }
 }
+.area-desk { min-width: 0; border-radius: 1.5rem; background: #112e36; color: #fff6dc; overflow: hidden; box-shadow: 0 18px 45px #10294025; }
+.area-desk .hero-art { width: 100%; max-width: none; border-radius: 0; aspect-ratio: 2.25; display: block; }
+#area-finder { padding: 1.1rem 1.4rem .9rem; }
+#area-finder label { font: 500 1.42rem/1.2 Georgia,serif; }
+#home-area { display: block; width: 100%; min-width: 0; padding: .7rem; border: 1px solid #87aaa7; background: #1d4248; color: #fff; margin-top: .7rem; border-radius: .6rem; font: inherit; cursor: pointer; }
+#area-result { display: inline-flex; align-items: center; min-height: 43px; color: #ffd495; font-weight: 650; font-size: .94rem; text-underline-offset: .2em; }
+.hero:has(.area-desk) { align-items: center; padding-block: clamp(1.5rem,3.5vw,3.75rem); }
+@media (max-width: 740px) { .area-desk .hero-art { aspect-ratio: 3; } #area-finder { padding: 1rem; } }
